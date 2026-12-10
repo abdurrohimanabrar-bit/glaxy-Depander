@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b1a">
+  <meta name="description" content="Galaxy Defender: a free, fast-paced neon space shooter. Survive alien waves, defeat bosses, collect power-ups, and beat your high score.">
+  <title>Galaxy Defender — Neon Space Arcade</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="site-noise" aria-hidden="true"></div>
+  <header class="site-header shell">
+    <a class="brand" href="#top" aria-label="Galaxy Defender, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M21 3 39 35 21 27 3 35 21 3Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 12v14" stroke="currentColor" stroke-width="2"/></svg></span>
+      <span>GALAXY<span class="brand-accent">.</span>DEFENDER<small>INTERSTELLAR ARCADE</small></span>
+    </a>
+    <div class="header-status"><span class="live-dot"></span> SYSTEM ONLINE <span class="divider-dot">/</span> SECTOR 07</div>
+    <div class="header-actions"><button class="icon-button" id="soundToggle" type="button" aria-label="Mute sound" title="Toggle sound"><span class="sound-icon">◖))</span></button><button class="icon-button" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><div class="kicker"><span class="kicker-line"></span> THE LAST LINE OF DEFENSE <span class="kicker-num">// 001</span></div><h1 id="page-title">GALAXY <span>DEFENDER</span><i aria-hidden="true">_</i></h1><p>One pilot. Infinite odds. Take control of your starfighter, break through enemy formations, and defend the final frontier.</p></div>
+      <div class="intro-right"><div class="orbit-emblem" aria-hidden="true"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-center">✦</span></div><div class="difficulty-label">ARCADE SURVIVAL <strong>∞ WAVES</strong></div></div>
+    </section>
+
+    <section class="game-layout" aria-label="Galaxy Defender game">
+      <div class="game-column">
+        <div class="game-topbar"><div class="topbar-left"><span class="square-dot"></span> LIVE MISSION <span class="topbar-separator">/</span> <span id="missionState">AWAITING PILOT</span></div><div class="topbar-right">HIGH SCORE <b id="bestTop">000000</b></div></div>
+        <div class="game-frame" id="gameFrame">
+          <canvas id="gameCanvas" aria-label="Space shooter game: move your ship to dodge enemies and fire lasers"></canvas>
+          <div class="game-scan" aria-hidden="true"></div>
+          <div class="game-hud" aria-live="off">
+            <div class="hud-block"><span>SCORE</span><strong id="scoreDisplay">000000</strong></div>
+            <div class="hud-block hud-center"><span>WAVE</span><strong id="waveDisplay">01</strong></div>
+            <div class="hud-block right"><span>SHIELD</span><div class="shield-hud"><div class="shield-bars" id="shieldBars" aria-label="Shield 100 percent"><i></i><i></i><i></i><i></i><i></i></div><strong id="shieldDisplay">100%</strong></div></div>
+          </div>
+          <div class="boss-hud" id="bossHud" hidden><div class="boss-row"><span>⚠ INCOMING DREADNOUGHT</span><b id="bossPercent">100%</b></div><div class="boss-track"><span id="bossFill"></span></div></div>
+          <div class="overlay" id="overlay">
+            <div class="overlay-art" aria-hidden="true"><svg viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="57" stroke="currentColor" stroke-opacity=".28"/><circle cx="70" cy="70" r="44" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="5 8"/><path d="m70 20 27 84-27-13-27 13 27-84Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M70 47v44" stroke="currentColor" stroke-width="2"/></svg></div>
+            <p class="overlay-eyebrow" id="overlayEyebrow">// MISSION BRIEFING</p><h2 id="overlayTitle">READY, PILOT?</h2><p class="overlay-copy" id="overlayCopy">The outer colonies are under attack. Hold the line, collect upgrades and take down the enemy flagship.</p>
+            <button class="primary-btn" id="primaryAction" type="button">LAUNCH MISSION <span aria-hidden="true">↗</span></button>
+            <p class="overlay-hint" id="overlayHint">WASD / ARROWS TO MOVE <b>·</b> SPACE TO FIRE</p>
+          </div>
+          <div class="game-alert" id="gameAlert" role="status" aria-live="polite"></div>
+          <button class="pause-control" id="pauseBtn" type="button" aria-label="Pause game" disabled>Ⅱ <span>PAUSE</span></button>
+          <div class="canvas-corner tl"></div><div class="canvas-corner tr"></div><div class="canvas-corner bl"></div><div class="canvas-corner br"></div>
+        </div>
+        <div class="mobile-controls" id="mobileControls" aria-label="Touch game controls"><div class="mobile-move"><button id="leftBtn" type="button" aria-label="Move left">◀</button><button id="rightBtn" type="button" aria-label="Move right">▶</button></div><button class="fire-btn" id="fireBtn" type="button" aria-label="Fire lasers">◎ <span>FIRE</span></button></div>
+        <div class="game-bottom"><div class="hint-row"><span class="pulse-rect"></span> <span id="statusLine">ALL SYSTEMS NOMINAL. AWAITING LAUNCH.</span></div><div class="hotkeys"><kbd>ESC</kbd> PAUSE <span class="hotkeys-divider">/</span> <kbd>R</kbd> RESTART</div></div>
+      </div>
+
+      <aside class="sidebar" aria-label="Game information and controls">
+        <div class="side-panel pilot-panel"><div class="panel-kicker">01 / PILOT STATUS <span>● ACTIVE</span></div><div class="pilot-avatar" aria-hidden="true"><div class="avatar-core">✦</div><span class="avatar-orbit"></span></div><p class="pilot-title">STARFIGHTER<br><strong>VANGUARD-X</strong></p><div class="pilot-status"><span>HULL INTEGRITY</span><strong id="livesDisplay">♥ ♥ ♥</strong></div><div class="pilot-line"><span>FIREPOWER</span><strong id="powerDisplay">LVL 01</strong></div><div class="pilot-line"><span>ENEMIES DOWN</span><strong id="killsDisplay">000</strong></div></div>
+        <div class="side-panel control-panel"><div class="panel-kicker">02 / FLIGHT MANUAL <span>⌁</span></div><h2>CONTROLS</h2><div class="control-row"><div class="keys"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><span>MOVE SHIP</span></div><div class="control-row"><div class="keys wide"><kbd>SPACE</kbd></div><span>FIRE LASERS</span></div><div class="control-row"><div class="keys"><kbd>P</kbd></div><span>PAUSE GAME</span></div><div class="control-row"><div class="keys"><kbd>R</kbd></div><span>RESTART RUN</span></div><p class="mobile-help">On mobile, drag the ship or use ◀ ▶ and hold FIRE. Dragging auto-fires.</p></div>
+        <div class="side-panel drops-panel"><div class="panel-kicker">03 / FIELD INTEL <span>✧</span></div><h2>POWER-UPS</h2><div class="drop-row"><span class="drop-icon green">✚</span><div><strong>REPAIR CORE</strong><small>Restore your shields</small></div></div><div class="drop-row"><span class="drop-icon cyan">⚡</span><div><strong>RAPID FIRE</strong><small>Upgrade your laser cannon</small></div></div><div class="drop-row"><span class="drop-icon purple">◆</span><div><strong>EXTRA LIFE</strong><small>Recover a lost ship</small></div></div></div>
+      </aside>
+    </section>
+    <section class="below"><div><span class="tiny-cross">✳</span> ENDLESS WAVES <b>•</b> BOSS BATTLES <b>•</b> POWER-UP DROPS</div><p>BUILT FOR THE BRAVE. <span>GOOD LUCK, PILOT.</span></p></section>
+  </main>
+  <footer class="site-footer shell"><span>© <span id="year"></span> GALAXY DEFENDER</span><span>INDEPENDENT BROWSER ARCADE <span class="footer-star">✦</span> NO INSTALL REQUIRED</span></footer>
+</body>
+</html>
